@@ -19,9 +19,7 @@ Create, check, and store passwords on your own device. No account, no server.
 
 <img src="https://img.shields.io/badge/Version-1.2.5-blue?style=flat-square" alt="Version 1.2.5" />
 <img src="https://img.shields.io/badge/Status-Active-success?style=flat-square" alt="Status: active" />
-<img src="https://img.shields.io/badge/License-
-CC0-1.0-yellow?style=flat-square" alt="
-CC0-1.0 License" />
+<img src="https://img.shields.io/badge/License-CC0-1.0-yellow?style=flat-square" alt="CC0-1.0 License" />
 
 <br />
 
