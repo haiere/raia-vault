@@ -19,7 +19,9 @@ Create, check, and store passwords on your own device. No account, no server.
 
 <img src="https://img.shields.io/badge/Version-1.2.5-blue?style=flat-square" alt="Version 1.2.5" />
 <img src="https://img.shields.io/badge/Status-Active-success?style=flat-square" alt="Status: active" />
-<img src="https://img.shields.io/badge/License-MIT-yellow?style=flat-square" alt="MIT License" />
+<img src="https://img.shields.io/badge/License-
+CC0-1.0-yellow?style=flat-square" alt="
+CC0-1.0 License" />
 
 <br />
 
@@ -120,7 +122,8 @@ raia-vault/
 ├── script.js    Generator, strength analysis, history, vault, and motion
 ├── i18n.js      English and Indonesian interface text
 ├── README.md    Project documentation
-└── LICENSE      MIT License text
+└── LICENSE      
+CC0-1.0 License text
 ```
 
 ## Contributing
@@ -134,11 +137,13 @@ Contributions are welcome.
 
 Please keep the app client-side. Do not add a server, analytics, or remote storage without discussing it first.
 
-Do not commit real passwords, API keys, personal exports, screenshots that show credentials, or test data with real user information.
+Do not com
+CC0-1.0 real passwords, API keys, personal exports, screenshots that show credentials, or test data with real user information.
 
 ## License
 
-Raia Vault is released under the MIT License. See [LICENSE](LICENSE) for the full text.
+Raia Vault is released under the 
+CC0-1.0 License. See [LICENSE](LICENSE) for the full text.
 
 ## Credits
 
