@@ -1,5 +1,5 @@
 /* ==========================================================================
-   RAIA VAULT v1.2.4 - I18N.JS
+   RAIA VAULT v1.2.5 - I18N.JS
    Translation dictionary for id (Bahasa Indonesia) and en (English).
 
    Usage:
@@ -184,12 +184,13 @@
 
         /* Footer and donate */
         donate: 'Donate',
-        donateFull: 'Buy me a coffee',
-        ariaDonate: 'Support Raia Vault by buying me a coffee',
+        ariaDonate: 'Donate to support Raia Vault',
         footerTagline: 'Haiere: The Future of Digital Privacy',
-        footerPrivacy: 'Privacy Policy',
-        footerTerms: 'Terms & Conditions',
-        copyright: '© {year} Haiere. All rights reserved.',
+        footerPrivacy: 'Privacy',
+        footerTerms: 'Terms',
+        footerConnect: 'Connect',
+        footerDonate: 'Donate',
+        copyright: '©2026 Muhaajir Made With Love',
         footerVer: 'v{version} • stable',
 
         /* No-JS */
@@ -356,12 +357,13 @@
 
         /* Footer and donate */
         donate: 'Donasi',
-        donateFull: 'Traktir saya kopi',
-        ariaDonate: 'Dukung Raia Vault dengan mentraktir saya kopi',
+        ariaDonate: 'Dukung Raia Vault lewat donasi',
         footerTagline: 'Haiere: Masa Depan Privasi Digital',
-        footerPrivacy: 'Kebijakan Privasi',
-        footerTerms: 'Syarat & Ketentuan',
-        copyright: '© {year} Haiere. Hak cipta dilindungi.',
+        footerPrivacy: 'Privasi',
+        footerTerms: 'Syarat',
+        footerConnect: 'Connect',
+        footerDonate: 'Donasi',
+        copyright: '©2026 Muhaajir Made With Love',
         footerVer: 'v{version} • stabil',
 
         /* No-JS */

@@ -1,13 +1,13 @@
 /* ==========================================================================
-   RAIA VAULT v1.2.4 - STYLE.CSS
-   Dark theme. Blue identity (#3b82f6) and Outfit display font are kept.
+   RAIA VAULT v1.2.5 - STYLE.CSS
+   Dark theme. Blue identity (#3b82f6) and Sora display font are kept.
    ========================================================================== */
 
 /* ---------- 1. DESIGN TOKENS ---------- */
 :root {
-    /* Fonts (3 families max: Outfit for display, Inter for body, JetBrains Mono for data) */
+    /* Fonts (3 families max: Sora for display, Inter for body, JetBrains Mono for data) */
     --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
-    --font-display: 'Outfit', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    --font-display: 'Sora', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
     --font-mono: 'JetBrains Mono', 'SF Mono', 'Fira Code', 'Cascadia Code', Consolas, monospace;
     --font-heading: var(--font-display);
     --font-body: var(--font-sans);
@@ -282,7 +282,7 @@ body::after {
     letter-spacing: var(--tracking-wide);
     color: var(--text-muted);
     display: block;
-    margin-top: 2px;
+    margin-top: var(--space-1);
 }
 
 .lang-toggle {
@@ -718,7 +718,7 @@ input[type="range"]:focus-visible::-moz-range-thumb { box-shadow: var(--focus-ri
     border-radius: var(--radius-md);
     font-family: var(--font-sans);
     font-size: var(--text-sm);
-    font-weight: var(--weight-extrabold);
+    font-weight: var(--weight-bold);
     text-transform: uppercase;
     letter-spacing: var(--tracking-wider);
     border: 1.5px solid var(--blue);
@@ -918,7 +918,7 @@ input[type="range"]:focus-visible::-moz-range-thumb { box-shadow: var(--focus-ri
     gap: var(--space-2);
     max-height: 240px;
     overflow-y: auto;
-    padding-right: 2px;
+    padding-right: var(--space-1);
 }
 .hist-item {
     display: flex;
@@ -975,7 +975,7 @@ input[type="range"]:focus-visible::-moz-range-thumb { box-shadow: var(--focus-ri
     text-transform: uppercase;
     letter-spacing: var(--tracking-wide);
     color: var(--text-muted);
-    margin-top: 2px;
+    margin-top: var(--space-1);
 }
 .char-bars { margin-top: var(--space-4); display: flex; flex-direction: column; gap: var(--space-2); }
 .char-bar-row { display: flex; align-items: center; gap: var(--space-3); }
@@ -1072,7 +1072,7 @@ input[type="range"]:focus-visible::-moz-range-thumb { box-shadow: var(--focus-ri
     gap: var(--space-2);
     max-height: 280px;
     overflow-y: auto;
-    padding-right: 2px;
+    padding-right: var(--space-1);
 }
 .vault-entry {
     display: flex;
@@ -1484,6 +1484,23 @@ input[type="range"]:focus-visible::-moz-range-thumb { box-shadow: var(--focus-ri
 
 /* Coarse pointers (touch): keep all controls at least 44 x 44 px */
 @media (pointer: coarse) {
+    .tab,
+    .mbtn,
+    .chip,
+    .pill,
+    .hist-clear,
+    .vault-btn-outline,
+    .vbtn,
+    .cbtn,
+    .lang-close,
+    .hamburger,
+    .lang-toggle,
+    .hero-cta,
+    .gen-btn,
+    .footer-links a { min-height: var(--touch-target); }
+    .lang-close,
+    .hamburger,
+    .lang-toggle { min-width: var(--touch-target); }
     .pw-actions .act-btn { min-width: var(--touch-target); min-height: var(--touch-target); }
     .vault-entry .vab { min-width: var(--touch-target); min-height: var(--touch-target); }
     .pw-actions .act-btn .tt { display: none; }

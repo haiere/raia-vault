@@ -1,11 +1,11 @@
 /* ==========================================================================
-   RAIA VAULT v1.2.4 - SCRIPT.JS
+   RAIA VAULT v1.2.5 - SCRIPT.JS
    Requires: i18n.js (window.RAIA_I18N). GSAP is optional.
    ========================================================================== */
 (function () {
     'use strict';
 
-    const APP_VERSION = '1.2.4';
+    const APP_VERSION = '1.2.5';
     const L10N = window.RAIA_I18N;
     if (!L10N) {
         console.error('Raia Vault: i18n.js belum dimuat.');
@@ -317,7 +317,7 @@
             b.classList.toggle('lit', !!lit);
         });
         const SL = L10N[curLang].sLabels;
-        $('#slbl').textContent = pw ? SL[Math.min(score, 4)] : '—';
+        $('#slbl').textContent = pw ? SL[Math.min(score, 4)] : '-';
         $('#slbl').style.color = col;
         $('#crack').innerHTML = pw ? `${ICONS.clock}<span>${escapeHtml(crackTime(bits))}</span>` : '';
         $('#ebits').textContent = bits;
@@ -336,7 +336,7 @@
         el.classList.add('flash');
         const mask = $('#cMask') && $('#cMask').checked;
         el.className = 'pw-text' + (mask ? ' masked' : '');
-        el.textContent = pw || '—';
+        el.textContent = pw || '-';
         updateStrength(pw);
         if (pw) {
             addHistory(pw);
@@ -460,7 +460,7 @@
               <div class="vico">${ICONS[iconKeys[i % iconKeys.length]]}</div>
               <div class="vinfo">
                 <div class="site">${escapeHtml(v.site)}</div>
-                <div class="user">${escapeHtml(v.user) || '—'}</div>
+                <div class="user">${escapeHtml(v.user) || '-'}</div>
                 <div class="pw" data-blur="true">${escapeHtml(v.pw)}</div>
               </div>
               <div class="vacts">
@@ -622,7 +622,7 @@
         renderCookieText();
 
         if (curPw) updateStrength(curPw);
-        else $('#pwt').textContent = '—';
+        else $('#pwt').textContent = '-';
 
         renderHist();
         renderVault();
@@ -718,42 +718,29 @@
 
     /* ---------- MOTION (GSAP, optional) ---------- */
     function initMotion() {
-        if (typeof window.gsap === 'undefined' || reduceMotion.matches) return;
+        if (typeof window.gsap === 'undefined' || typeof gsap.matchMedia !== 'function') return;
         if (typeof ScrollTrigger !== 'undefined') gsap.registerPlugin(ScrollTrigger);
 
-        motionCtx = gsap.context(() => {
-            gsap.from('.hero h1, .hero p', {
-                opacity: 0,
-                y: 16,
-                duration: 0.7,
-                ease: 'power2.out',
-                stagger: 0.1,
-                clearProps: 'transform'
-            });
-            gsap.from('.hero-features li', {
-                opacity: 0,
-                y: 8,
-                duration: 0.5,
-                ease: 'power2.out',
-                stagger: 0.08,
-                delay: 0.3,
-                clearProps: 'transform'
-            });
+        /* Animations only run when the user has not asked for reduced motion.
+           gsap.matchMedia() reverts them automatically if the preference changes. */
+        motionCtx = gsap.matchMedia();
+        motionCtx.add('(prefers-reduced-motion: no-preference)', () => {
+            const intro = gsap.timeline({ defaults: { ease: 'power2.out', clearProps: 'transform' } });
+            intro.from('.hero h1, .hero p', { opacity: 0, y: 16, duration: 0.7, stagger: 0.1 })
+                 .from('.hero-features li', { opacity: 0, y: 8, duration: 0.5, stagger: 0.08 }, '-=0.3');
 
+            /* Only section headers animate. Forms, tabs and buttons stay still. */
             if (typeof ScrollTrigger !== 'undefined') {
-                gsap.utils.toArray('.glass-card').forEach(card => {
-                    gsap.fromTo(card,
-                        { opacity: 0, y: 24 },
-                        {
-                            opacity: 1,
-                            y: 0,
-                            duration: 0.6,
-                            ease: 'power2.out',
-                            clearProps: 'transform',
-                            immediateRender: false,
-                            scrollTrigger: { trigger: card, start: 'top 90%', once: true }
-                        }
-                    );
+                gsap.utils.toArray('.glass-card-header').forEach(header => {
+                    gsap.from(header, {
+                        opacity: 0,
+                        y: 16,
+                        duration: 0.6,
+                        ease: 'power2.out',
+                        clearProps: 'transform',
+                        immediateRender: false,
+                        scrollTrigger: { trigger: header, start: 'top 90%', once: true }
+                    });
                 });
             }
         });
